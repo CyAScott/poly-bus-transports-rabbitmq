@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PolyBus.Transports.RabbitMq.Tests\PolyBus.Transports.RabbitMq.Tests.csproj" Type="Classic C#" />
+  <Project Path="PolyBus.Transports.RabbitMq\PolyBus.Transports.RabbitMq.csproj" Type="Classic C#" />
+</Solution>
