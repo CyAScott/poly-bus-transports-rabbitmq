@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="poly-bus-rabbit-mq",
+    name="poly-bus-rabbitmq",
     use_scm_version=True,
     setup_requires=["setuptools_scm"],
     packages=find_packages(where="src"),

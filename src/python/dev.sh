@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Development script for poly-bus-rabbit-mq Python project
+# Development script for poly-bus-rabbitmq Python project
 # Usage: ./dev.sh [command]
 
 set -e
@@ -12,7 +12,7 @@ cd "$PROJECT_DIR"
 
 case "${1:-help}" in
     "install")
-        echo "Installing poly-bus-rabbit-mq in development mode..."
+        echo "Installing poly-bus-rabbitmq in development mode..."
         $PYTHON -m pip install --upgrade pip setuptools wheel
         $PYTHON -m pip install -e ".[dev]"
         ;;
@@ -58,7 +58,7 @@ case "${1:-help}" in
         echo "Build complete!"
         ;;
     "help"|*)
-        echo "poly-bus-rabbit-mq development script"
+        echo "poly-bus-rabbitmq development script"
         echo ""
         echo "Usage: ./dev.sh [command]"
         echo ""

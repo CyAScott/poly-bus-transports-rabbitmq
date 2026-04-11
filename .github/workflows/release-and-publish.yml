@@ -283,7 +283,7 @@ jobs:
           echo "npm install poly-bus-rabbitmq@${{ needs.determine-version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "# Python" >> $GITHUB_STEP_SUMMARY
-          echo "pip install poly-bus-rabbit-mq==${{ needs.determine-version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "pip install poly-bus-rabbitmq==${{ needs.determine-version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "# .NET" >> $GITHUB_STEP_SUMMARY
           echo "dotnet add package Poly.Bus.RabbitMQ --version ${{ needs.determine-version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
