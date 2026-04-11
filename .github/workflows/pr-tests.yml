@@ -16,6 +16,21 @@ jobs:
     defaults:
       run:
         working-directory: src/dotnet
+    services:
+      rabbitmq:
+        image: rabbitmq:3-management
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        env:
+          RABBITMQ_DEFAULT_USER: guest
+          RABBITMQ_DEFAULT_PASS: guest
+        ports:
+          - 5672:5672
+    env:
+      RABBITMQ_CONNECTION_STRING: amqp://guest:guest@localhost:5672
     
     steps:
       - name: Checkout code
@@ -48,6 +63,21 @@ jobs:
     defaults:
       run:
         working-directory: src/python
+    services:
+      rabbitmq:
+        image: rabbitmq:3-management
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        env:
+          RABBITMQ_DEFAULT_USER: guest
+          RABBITMQ_DEFAULT_PASS: guest
+        ports:
+          - 5672:5672
+    env:
+      RABBITMQ_CONNECTION_STRING: amqp://guest:guest@localhost:5672
     
     steps:
       - name: Checkout code
@@ -80,6 +110,21 @@ jobs:
     defaults:
       run:
         working-directory: src/typescript
+    services:
+      rabbitmq:
+        image: rabbitmq:3-management
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        env:
+          RABBITMQ_DEFAULT_USER: guest
+          RABBITMQ_DEFAULT_PASS: guest
+        ports:
+          - 5672:5672
+    env:
+      RABBITMQ_CONNECTION_STRING: amqp://guest:guest@localhost:5672
     
     steps:
       - name: Checkout code
