@@ -31,7 +31,7 @@ public class RabbitMqTransport(RabbitMqConfig config, IPolyBus bus) : ITransport
                 ?? new Dictionary<string, string>();
 
             var header = headers.GetValueOrDefault(Headers.MessageType, string.Empty);
-            
+
             var messageInfo = MessageInfo.GetAttributeFromHeader(header)
                 ?? throw new InvalidOperationException($"Missing or invalid message header for message on queue: {QueueName}");
 
@@ -43,7 +43,7 @@ public class RabbitMqTransport(RabbitMqConfig config, IPolyBus bus) : ITransport
             var transaction = await bus.CreateIncomingTransaction(incomingMessage);
 
             await transaction.Commit();
-            
+
             await Channel!.BasicAckAsync(@event.DeliveryTag, false);
         }
         catch (Exception error)
@@ -60,7 +60,7 @@ public class RabbitMqTransport(RabbitMqConfig config, IPolyBus bus) : ITransport
             config.Log.LogError("Cannot send message from: {QueueName}", QueueName);
             return;
         }
-        
+
         var messages = new List<(BasicProperties Properties, string RoutingKey, string Exchange, byte[] Body)>();
 
         foreach (var outgoingMessage in transaction.OutgoingMessages)
@@ -258,7 +258,7 @@ public class RabbitMqTransport(RabbitMqConfig config, IPolyBus bus) : ITransport
     public virtual async Task SetupDelayQueues()
     {
         var channel = Channel!;
-        
+
         /* Each queue has a TTL of 2^N seconds where N is the index.
          * When a message expires in N queue, it is dead-lettered to N-1 exchange.
          * The routing key used to route the message to N queue is a bit pattern representing
@@ -280,8 +280,8 @@ public class RabbitMqTransport(RabbitMqConfig config, IPolyBus bus) : ITransport
             await channel.ExchangeDeclareAsync(queue, ExchangeType.Topic, true);
 
             await channel.QueueDeclareAsync(
-                queue: queue, 
-                durable: true, 
+                queue: queue,
+                durable: true,
                 exclusive: false,
                 autoDelete: false,
                 arguments: new Dictionary<string, object?>
@@ -320,7 +320,7 @@ public class RabbitMqTransport(RabbitMqConfig config, IPolyBus bus) : ITransport
             type: ExchangeType.Topic,
             durable: true);
         await channel.ExchangeBindAsync(
-            destination: Config.DelayDelivery, 
+            destination: Config.DelayDelivery,
             source: DelayQueueName(0),
             routingKey: routingKey);
         await channel.QueueBindAsync(
