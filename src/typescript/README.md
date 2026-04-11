@@ -84,6 +84,11 @@ npx jest src/__tests__/transport/rabbitmq/rabbitmq-transport.test.ts
 
 # Run tests matching a test name pattern
 npx jest -t "formats publish routing keys"
+
+# Run RabbitMQ integration tests (creates and deletes its own RabbitMQ virtual host)
+# Optional: set RABBITMQ_MANAGEMENT_URL if management API is not on http://localhost:15672
+RABBITMQ_CONNECTION_STRING=amqp://guest:guest@localhost:5672 \
+npx jest src/__tests__/transport/rabbitmq/rabbitmq-transport.integration.test.ts --runInBand
 ```
 
 ## Development Workflow
